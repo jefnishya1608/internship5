@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Team Availability Tracker</title>
+</head>
+<body>
+
+    <h1>Team Availability Tracker</h1>
+
+    {% for member in members %}
+
+        <h3>{{ member.name }}</h3>
+
+        {% if member.available %}
+            <p>Status: Available ✅</p>
+        {% else %}
+            <p>Status: Not Available ❌</p>
+        {% endif %}
+
+        <a href="/toggle/{{ member.id }}">
+            <button>Toggle Status</button>
+        </a>
+
+        <hr>
+
+    {% endfor %}
+
+</body>
+</html>
